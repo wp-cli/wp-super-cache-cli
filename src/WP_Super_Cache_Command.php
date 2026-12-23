@@ -208,7 +208,7 @@ class WP_Super_Cache_Command extends WP_CLI_Command {
 		// Display status
 		if ( isset( $assoc_args['status'] ) ) {
 			$this->preload_status( $preload_counter, $pending_cancel );
-			exit();
+			WP_CLI::halt( 0 );
 		}
 
 		// Cancel preloading if in progress
@@ -219,7 +219,7 @@ class WP_Super_Cache_Command extends WP_CLI_Command {
 				} else {
 					update_option( 'preload_cache_stop', true );
 					WP_CLI::success( 'Scheduled preloading of cache almost cancelled. It may take up to a minute for it to cancel completely.' );
-					exit();
+					WP_CLI::halt( 0 );
 				}
 			} else {
 				WP_CLI::error( 'Not currently preloading.' );
@@ -230,7 +230,7 @@ class WP_Super_Cache_Command extends WP_CLI_Command {
 		if ( $preloading ) {
 			WP_CLI::warning( 'Cache preloading is already in progress.' );
 			$this->preload_status( $preload_counter, $pending_cancel );
-			exit();
+			WP_CLI::halt( 0 );
 		} else {
 			wp_schedule_single_event( time(), 'wp_cache_full_preload_hook' );
 			WP_CLI::success( 'Scheduled preload for next cron run.' );
